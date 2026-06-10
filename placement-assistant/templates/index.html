@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Placement Assistant</h1>
+    </header>
+
+    <div class="container">
+        <div class="main-panel">
+            <section class="upload-section">
+                <h2>Upload Details</h2>
+                <form id="uploadForm">
+                    <label for="resume">Resume (PDF):</label>
+                    <input type="file" id="resume" name="resume" accept="application/pdf" required>
+
+                    <label for="jd">Job Description:</label>
+                    <textarea id="jd" name="jd" rows="5" required></textarea>
+
+                    <button type="submit" id="analyzeBtn">Analyze & Prepare</button>
+                </form>
+                <div id="loader" class="hidden">Processing data using GenAI...</div>
+            </section>
+
+            <section id="results" class="hidden">
+                <h2>Analysis Results</h2>
+                <div class="score-card">
+                    <h3>Match Score</h3>
+                    <p id="matchScore" class="score">0%</p>
+                </div>
+
+                <div class="grid-2">
+                    <div>
+                        <h3>Required Skills</h3>
+                        <ul id="jdSkills"></ul>
+                    </div>
+                    <div>
+                        <h3>Missing Skills</h3>
+                        <ul id="missingSkills" class="warning"></ul>
+                    </div>
+                </div>
+
+                <h3>Improvement Suggestions</h3>
+                <p id="suggestions"></p>
+
+                <div class="questions-section">
+                    <h3>Interview Questions Generated</h3>
+                    <h4>Technical</h4>
+                    <ul id="techQuestions"></ul>
+                    <h4>HR</h4>
+                    <ul id="hrQuestions"></ul>
+                    <h4>Resume-Based</h4>
+                    <ul id="resumeQuestions"></ul>
+                </div>
+            </section>
+        </div>
+
+        <div class="chat-panel">
+            <h2>RAG Assistant</h2>
+            <div id="chatHistory" class="chat-history"></div>
+            <form id="chatForm">
+                <input type="text" id="chatInput" placeholder="Ask about resume or JD..." disabled required>
+                <button type="submit" id="chatBtn" disabled>Send</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
